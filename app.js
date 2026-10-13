@@ -1142,12 +1142,53 @@
   }
 
   /**
+   * Detects deliberate/explicit Avro phonetic syntax and mid-word case distinctions.
+   */
+  function hasExplicitAvroIntent(str) {
+    if (!str || str.length === 0) return false;
+    // Explicit Avro syntax operators: ^, `, ', :, $, .., ,,
+    if (/[\^`':$]|\.\.|,,/.test(str)) return true;
+
+    // Entirely all-caps tokens (acronyms like UI, API, RAM or shout typing) are handled
+    // by acronym passthrough, not explicit Avro case discrimination.
+    const letters = str.replace(/[^a-zA-Z]/g, '');
+    const isAllCaps = letters.length >= 2 && letters === letters.toUpperCase();
+    if (isAllCaps) return false;
+
+    // Mid-word uppercase letters: in Avro, uppercase vowels/consonants encode specific Bengali phonemes:
+    // O=অ/ো, I=ঈ, U=ঊ, D=ড, G=জ্ঞ, J=য, N=ণ, R=ড়, S=ষ, T=ট, Y=য়, Z=্য.
+    // Index 0 uppercase is ignored to allow sentence-initial mobile/desktop auto-capitalization.
+    for (let i = 1; i < str.length; i++) {
+      const ch = str[i];
+      if ('OIUDGJNRSTYZ'.includes(ch)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /**
    * Transliterate word & generate candidates
    */
   function transliterateWord(input) {
     if (!input) return [''];
     const trimmed = input.trim();
     const lower = trimmed.toLowerCase();
+
+    // 0. Explicit Avro Intent Fast-Path
+    // When the user explicitly types Avro operator syntax or mid-word case distinctions,
+    // lock the deterministic Avro transliteration at Slot 0 and prevent dictionary/fuzzy demotion.
+    if (hasExplicitAvroIntent(trimmed)) {
+      const algorithmic = parseAvro(trimmed);
+      const candidates = [algorithmic];
+      const dictMatch = BENGALI_DICTIONARY[lower];
+      if (dictMatch) {
+        for (const word of dictMatch) {
+          if (!candidates.includes(word)) candidates.push(word);
+        }
+      }
+      return candidates;
+    }
 
     // 1. Direct dictionary match
     const dictMatch = BENGALI_DICTIONARY[lower];
