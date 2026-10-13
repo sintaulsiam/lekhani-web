@@ -1146,8 +1146,13 @@
    */
   function hasExplicitAvroIntent(str) {
     if (!str || str.length === 0) return false;
-    // Explicit Avro syntax operators: ^, `, ', :, $, .., ,,
-    if (/[\^`':$]|\.\.|,,/.test(str)) return true;
+    // Explicit Avro syntax operators: ^, `, ', $, .., ,,
+    if (/[\^`'$]|\.\.|,,/.test(str)) return true;
+
+    // Bisorgo operator: ignore numeric clock ratios (e.g. 10:30)
+    if (str.includes(':')) {
+      if (!/^\d+:\d+$/.test(str)) return true;
+    }
 
     // Entirely all-caps tokens (acronyms like UI, API, RAM or shout typing) are handled
     // by acronym passthrough, not explicit Avro case discrimination.
