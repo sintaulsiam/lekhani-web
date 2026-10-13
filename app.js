@@ -1154,6 +1154,9 @@
       if (!/^\d+:\d+$/.test(str)) return true;
     }
 
+    // Invariant Avro vowel digraph: 'rri' -> ঋ / ৃ (e.g. rritu -> ঋতু, krrishi -> কৃষি)
+    if (/rri/i.test(str)) return true;
+
     // Entirely all-caps tokens (acronyms like UI, API, RAM or shout typing) are handled
     // by acronym passthrough, not explicit Avro case discrimination.
     const letters = str.replace(/[^a-zA-Z]/g, '');
