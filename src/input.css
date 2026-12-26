@@ -76,7 +76,7 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -84,7 +84,7 @@ body {
   background-color: var(--bg-app);
   color: var(--text-primary);
   line-height: 1.55;
-  overflow-x: hidden;
+  overflow-x: clip;
   min-height: 100vh;
 }
 
@@ -1829,6 +1829,64 @@ ul {
 }
 
 /* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .hero-section {
+    padding-top: 2rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .hero-title {
+    font-size: 2.1rem;
+    line-height: 1.1;
+  }
+
+  .hero-primary-cta .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .install-pill-quick {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .featured-release-card,
+  .platform-card {
+    padding: 1.25rem;
+  }
+
+  .asset-download-btn {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .secondary-assets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.5rem;
+    align-items: center;
+  }
+
+  .checksum-pre {
+    overflow-x: auto;
+    font-size: 0.7rem;
+  }
+
+  .terminal-body pre {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+
+  .header-inner {
+    gap: 0.5rem;
+  }
+}
+
 @media (min-width: 560px) {
   .hero-primary-cta {
     flex-direction: row;
