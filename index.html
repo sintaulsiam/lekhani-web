@@ -171,6 +171,7 @@
             <div class="toolbar-group layout-group">
               <div class="layout-toggle-group" role="tablist">
                 <button type="button" class="layout-pill active" data-layout="avro" role="tab" aria-selected="true">Avro Phonetic</button>
+                <button type="button" class="layout-pill" data-layout="lps" role="tab" aria-selected="false">LPS Phonetic</button>
                 <button type="button" class="layout-pill" data-layout="probaho" role="tab" aria-selected="false">প্রবাহ (Flow)</button>
                 <button type="button" class="layout-pill" data-layout="probhat" role="tab" aria-selected="false">প্রভাত (Probhat)</button>
               </div>
@@ -188,9 +189,7 @@
           <div class="sandbox-editor-wrapper">
             <div class="candidate-strip" id="candidate-strip" aria-live="polite">
               <div class="candidate-list" id="candidate-list">
-                <span class="candidate-item active"><span class="candidate-num">1</span> আমি</span>
-                <span class="candidate-item"><span class="candidate-num">2</span> আমির</span>
-                <span class="candidate-item"><span class="candidate-num">3</span> আমিতো</span>
+                <span class="candidate-placeholder">Start typing to see suggestions&hellip;</span>
               </div>
               <div class="candidate-badge">Space to accept &middot; 1&ndash;5 to pick</div>
             </div>
@@ -220,6 +219,10 @@
           </div>
 
           <div class="telemetry-hud">
+            <div class="hud-item">
+              <span class="hud-label">Engine</span>
+              <span class="hud-val text-accent" id="hud-engine">JS fallback</span>
+            </div>
             <div class="hud-item">
               <span class="hud-label">Latency</span>
               <span class="hud-val" id="hud-latency">0.0 &mu;s</span>

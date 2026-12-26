@@ -1258,17 +1258,63 @@
     }
   }
 
+  // Load real Rust lekhani-parser WASM engine (Avro + LPS)
+  let wasmApi = null;
+  const hudEngineEl = document.getElementById('hud-engine');
+  (async function loadLekhaniWasm() {
+    try {
+      const mod = await import('./wasm/lekhani_parser.js');
+      await mod.default();
+      wasmApi = {
+        parseAvro: mod.parse_avro,
+        parseLpsJson: mod.parse_lps_json,
+      };
+      if (hudEngineEl) hudEngineEl.textContent = 'Rust WASM (v1.2.4)';
+      // Re-run current buffer if user already typed something before WASM loaded
+      if (sandboxInput && sandboxInput.value.trim().length > 0) handleTyping();
+    } catch (err) {
+      console.warn('WASM engine unavailable, using JS fallback:', err);
+      if (hudEngineEl) hudEngineEl.textContent = 'JS fallback';
+    }
+  })();
+
+  function getPhoneticCandidates(word) {
+    if (!word) return [];
+    if (currentEngineMode === 'lps' && wasmApi) {
+      try {
+        const parsed = JSON.parse(wasmApi.parseLpsJson(word));
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      } catch (_) {}
+    }
+    const jsCands = transliterateWord(word) || [];
+    if (currentEngineMode === 'avro' && wasmApi) {
+      try {
+        const rustTop = wasmApi.parseAvro(word);
+        if (rustTop) {
+          return [rustTop, ...jsCands.filter(c => c !== rustTop)];
+        }
+      } catch (_) {}
+    }
+    return jsCands;
+  }
+
   function renderCandidates(candidates) {
     currentCandidates = candidates || [];
     if (!candidateList) return;
     candidateList.innerHTML = '';
 
+    // Never hide #candidate-strip so the textarea never jumps vertically between words
+    if (candidateStrip) candidateStrip.classList.remove('hidden');
+
     if (currentCandidates.length === 0) {
-      candidateStrip.classList.add('hidden');
+      const hint = document.createElement('span');
+      hint.className = 'candidate-placeholder';
+      hint.textContent = (currentEngineMode === 'avro' || currentEngineMode === 'lps')
+        ? 'Start typing to see suggestions…'
+        : 'Fixed layout — keys insert Bengali directly';
+      candidateList.appendChild(hint);
       return;
     }
-
-    candidateStrip.classList.remove('hidden');
 
     currentCandidates.slice(0, 5).forEach((cand, idx) => {
       const span = document.createElement('span');
@@ -1339,7 +1385,7 @@
     const text = sandboxInput.value;
     const pos = sandboxInput.selectionStart || text.length;
     const before = text.substring(0, pos);
-    const match = before.match(/([a-zA-Z`^$]+)$/);
+    const match = before.match(/([a-zA-Z`^$'\-+\\]+)$/);
 
     if (match) {
       const wordStart = match.index;
@@ -1368,15 +1414,15 @@
 
     const t0 = performance.now();
 
-    if (currentEngineMode === 'avro') {
+    if (currentEngineMode === 'avro' || currentEngineMode === 'lps') {
       const text = sandboxInput.value;
       const pos = sandboxInput.selectionStart !== null ? sandboxInput.selectionStart : text.length;
       const before = text.substring(0, pos);
-      const match = before.match(/([a-zA-Z`^$]+)$/);
+      const match = before.match(/([a-zA-Z`^$'\-+\\]+)$/);
 
       if (match) {
         const currentWord = match[1];
-        const candidates = transliterateWord(currentWord);
+        const candidates = getPhoneticCandidates(currentWord);
         renderCandidates(candidates);
       } else {
         renderCandidates([]);
@@ -1448,7 +1494,7 @@
       const phrase = btn.getAttribute('data-phrase');
       if (phrase && sandboxInput) {
         const words = phrase.split(' ');
-        const translated = words.map(w => transliterateWord(w)[0]).join(' ');
+        const translated = words.map(w => getPhoneticCandidates(w)[0] || w).join(' ');
         sandboxInput.value = translated + ' ';
         sandboxInput.focus();
         keystrokeCount += phrase.length;
@@ -1464,43 +1510,87 @@
   const VIRTUAL_KEYBOARD_LAYOUTS = {
     avro: [
       [
-        { key: 'q', bn: 'ক', sub: 'q' },
-        { key: 'w', bn: 'ও', sub: 'w' },
-        { key: 'e', bn: 'এ', sub: 'e' },
-        { key: 'r', bn: 'র', sub: 'r' },
-        { key: 't', bn: 'ত', sub: 't' },
-        { key: 'y', bn: 'য়', sub: 'y' },
-        { key: 'u', bn: 'উ', sub: 'u' },
-        { key: 'i', bn: 'ই', sub: 'i' },
-        { key: 'o', bn: 'ও', sub: 'o' },
-        { key: 'p', bn: 'প', sub: 'p' },
-        { key: 'Backspace', bn: '⌫', sub: 'del', wide: true, isMod: true }
+        { key: 'q', bn: 'q', sub: 'ক' },
+        { key: 'w', bn: 'w', sub: 'ও' },
+        { key: 'e', bn: 'e', sub: 'এ' },
+        { key: 'r', bn: 'r', sub: 'র' },
+        { key: 't', bn: 't', sub: 'ত' },
+        { key: 'y', bn: 'y', sub: 'য়' },
+        { key: 'u', bn: 'u', sub: 'উ' },
+        { key: 'i', bn: 'i', sub: 'ই' },
+        { key: 'o', bn: 'o', sub: 'অ' },
+        { key: 'p', bn: 'p', sub: 'প' }
       ],
       [
-        { key: 'a', bn: 'আ', sub: 'a' },
-        { key: 's', bn: 'স', sub: 's' },
-        { key: 'd', bn: 'দ', sub: 'd' },
-        { key: 'f', bn: 'ফ', sub: 'f' },
-        { key: 'g', bn: 'গ', sub: 'g' },
-        { key: 'h', bn: 'হ', sub: 'h' },
-        { key: 'j', bn: 'জ', sub: 'j' },
-        { key: 'k', bn: 'ক', sub: 'k' },
-        { key: 'l', bn: 'ল', sub: 'l' },
-        { key: 'Enter', bn: '↵', sub: 'enter', wide: true, isMod: true }
+        { key: 'a', bn: 'a', sub: 'আ' },
+        { key: 's', bn: 's', sub: 'স' },
+        { key: 'd', bn: 'd', sub: 'দ' },
+        { key: 'f', bn: 'f', sub: 'ফ' },
+        { key: 'g', bn: 'g', sub: 'গ' },
+        { key: 'h', bn: 'h', sub: 'হ' },
+        { key: 'j', bn: 'j', sub: 'জ' },
+        { key: 'k', bn: 'k', sub: 'ক' },
+        { key: 'l', bn: 'l', sub: 'ল' }
       ],
       [
-        { key: 'Shift', bn: '⇧', sub: 'shift', wide: true, isMod: true },
-        { key: 'z', bn: 'য', sub: 'z' },
-        { key: 'x', bn: 'ক্স', sub: 'x' },
-        { key: 'c', bn: 'চ', sub: 'c' },
-        { key: 'v', bn: 'ভ', sub: 'v' },
-        { key: 'b', bn: 'ব', sub: 'b' },
-        { key: 'n', bn: 'ন', sub: 'n' },
-        { key: 'm', bn: 'ম', sub: 'm' },
-        { key: '.', bn: '।', sub: '.' }
+        { key: 'Shift', bn: '⇧', sub: '', wide: true, isMod: true },
+        { key: 'z', bn: 'z', sub: 'য' },
+        { key: 'x', bn: 'x', sub: '' },
+        { key: 'c', bn: 'c', sub: 'চ' },
+        { key: 'v', bn: 'v', sub: 'ভ' },
+        { key: 'b', bn: 'b', sub: 'ব' },
+        { key: 'n', bn: 'n', sub: 'ন' },
+        { key: 'm', bn: 'm', sub: 'ম' },
+        { key: 'Backspace', bn: '⌫', sub: '', wide: true, isMod: true }
       ],
       [
-        { key: ' ', bn: 'স্পেসবার (Space)', sub: 'Commit #1', space: true, isMod: true }
+        { key: ',', bn: ',', sub: '', isMod: true },
+        { key: ' ', bn: 'Space', sub: '', space: true, isMod: true },
+        { key: '.', bn: '।', sub: '.', isMod: true },
+        { key: 'Enter', bn: '↵', sub: '', wide: true, isMod: true }
+      ]
+    ],
+    lps: [
+      [
+        { key: 'q', bn: 'q', sub: '' },
+        { key: 'w', bn: 'w', sub: '' },
+        { key: 'e', bn: 'e', sub: 'এ' },
+        { key: 'r', bn: 'r', sub: 'র' },
+        { key: 't', bn: 't', sub: 'ত' },
+        { key: 'y', bn: 'y', sub: 'য়' },
+        { key: 'u', bn: 'u', sub: 'উ' },
+        { key: 'i', bn: 'i', sub: 'ই' },
+        { key: 'o', bn: 'o', sub: 'অ' },
+        { key: 'p', bn: 'p', sub: 'প' }
+      ],
+      [
+        { key: 'a', bn: 'a', sub: 'আ' },
+        { key: 's', bn: 's', sub: 'স' },
+        { key: 'd', bn: 'd', sub: 'দ' },
+        { key: 'f', bn: 'f', sub: 'ফ' },
+        { key: 'g', bn: 'g', sub: 'গ' },
+        { key: 'h', bn: 'h', sub: 'হ' },
+        { key: 'j', bn: 'j', sub: 'জ' },
+        { key: 'k', bn: 'k', sub: 'ক' },
+        { key: 'l', bn: 'l', sub: 'ল' }
+      ],
+      [
+        { key: "'", bn: "'", sub: 'lock', isMod: true },
+        { key: 'z', bn: 'z', sub: '' },
+        { key: 'x', bn: 'x', sub: '' },
+        { key: 'c', bn: 'c', sub: 'চ' },
+        { key: 'v', bn: 'v', sub: 'ভ' },
+        { key: 'b', bn: 'b', sub: 'ব' },
+        { key: 'n', bn: 'n', sub: 'ন' },
+        { key: 'm', bn: 'm', sub: 'ম' },
+        { key: 'Backspace', bn: '⌫', sub: '', wide: true, isMod: true }
+      ],
+      [
+        { key: '-', bn: '-', sub: 'break', isMod: true },
+        { key: '+', bn: '+', sub: 'join', isMod: true },
+        { key: ' ', bn: 'LPS Space', sub: '', space: true, isMod: true },
+        { key: '^', bn: '^', sub: 'ঁ', isMod: true },
+        { key: 'Enter', bn: '↵', sub: '', wide: true, isMod: true }
       ]
     ],
     probaho: [
@@ -1517,11 +1607,11 @@
         { key: '0', bn: 'ঙ', sub: 'ng' }
       ],
       [
-        { key: 'q', bn: 'া', sub: 'aa' },
-        { key: 'w', bn: 'ি', sub: 'i' },
-        { key: 'e', bn: 'ী', sub: 'ee' },
-        { key: 'r', bn: 'ু', sub: 'u' },
-        { key: 't', bn: 'ে', sub: 'e' },
+        { key: 'q', bn: 'া', sub: '' },
+        { key: 'w', bn: 'ি', sub: '' },
+        { key: 'e', bn: 'ী', sub: '' },
+        { key: 'r', bn: 'ু', sub: '' },
+        { key: 't', bn: 'ে', sub: '' },
         { key: 'y', bn: 'ত', sub: 't' },
         { key: 'u', bn: 'থ', sub: 'th' },
         { key: 'i', bn: 'দ', sub: 'd' },
@@ -1529,61 +1619,69 @@
         { key: 'p', bn: 'ন', sub: 'n' }
       ],
       [
-        { key: 'a', bn: 'ৈ', sub: 'oi' },
-        { key: 's', bn: 'ো', sub: 'o' },
-        { key: 'd', bn: 'ৌ', sub: 'ou' },
-        { key: 'f', bn: 'ৃ', sub: 'ri' },
-        { key: 'g', bn: '্', sub: 'has' },
+        { key: 'a', bn: 'ৈ', sub: '' },
+        { key: 's', bn: 'ো', sub: '' },
+        { key: 'd', bn: 'ৌ', sub: '' },
+        { key: 'f', bn: 'ৃ', sub: '' },
+        { key: 'g', bn: '্', sub: '' },
         { key: 'h', bn: 'প', sub: 'p' },
-        { key: 'j', bn: 'ফ', sub: 'ph' },
-        { key: 'k', bn: 'ব', sub: 'b' },
-        { key: 'l', bn: 'ভ', sub: 'bh' },
-        { key: ';', bn: 'ম', sub: 'm' }
+        { key: 'j', bn: 'ব', sub: 'b' },
+        { key: 'k', bn: 'ম', sub: 'm' },
+        { key: 'l', bn: 'র', sub: 'r' },
+        { key: 'Backspace', bn: '⌫', sub: '', wide: true, isMod: true }
       ],
       [
-        { key: ' ', bn: 'প্রবাহ স্পেস (Space)', sub: 'Lekhani Flow', space: true, isMod: true }
+        { key: ',', bn: ',', sub: '', isMod: true },
+        { key: ' ', bn: 'প্রবাহ', sub: '', space: true, isMod: true },
+        { key: '.', bn: '।', sub: '', isMod: true },
+        { key: 'Enter', bn: '↵', sub: '', wide: true, isMod: true }
       ]
     ],
     probhat: [
       [
-        { key: 'q', bn: 'দ', sub: 'Q' },
-        { key: 'w', bn: 'ধ', sub: 'W' },
-        { key: 'e', bn: 'ে', sub: 'E' },
-        { key: 'r', bn: 'র', sub: 'R' },
-        { key: 't', bn: 'ট', sub: 'T' },
-        { key: 'y', bn: 'ঠ', sub: 'Y' },
-        { key: 'u', bn: 'ু', sub: 'U' },
-        { key: 'i', bn: 'ি', sub: 'I' },
-        { key: 'o', bn: 'ো', sub: 'O' },
-        { key: 'p', bn: 'প', sub: 'P' }
+        { key: 'q', bn: 'দ', sub: '' },
+        { key: 'w', bn: 'ধ', sub: '' },
+        { key: 'e', bn: 'ে', sub: '' },
+        { key: 'r', bn: 'র', sub: '' },
+        { key: 't', bn: 'ট', sub: '' },
+        { key: 'y', bn: 'ঠ', sub: '' },
+        { key: 'u', bn: 'ু', sub: '' },
+        { key: 'i', bn: 'ি', sub: '' },
+        { key: 'o', bn: 'ো', sub: '' },
+        { key: 'p', bn: 'প', sub: '' }
       ],
       [
-        { key: 'a', bn: 'া', sub: 'A' },
-        { key: 's', bn: 'স', sub: 'S' },
-        { key: 'd', bn: 'ড', sub: 'D' },
-        { key: 'f', bn: 'ঢ', sub: 'F' },
-        { key: 'g', bn: 'গ', sub: 'G' },
-        { key: 'h', bn: 'হ', sub: 'H' },
-        { key: 'j', bn: 'জ', sub: 'J' },
-        { key: 'k', bn: 'ক', sub: 'K' },
-        { key: 'l', bn: 'ল', sub: 'L' }
+        { key: 'a', bn: 'া', sub: '' },
+        { key: 's', bn: 'স', sub: '' },
+        { key: 'd', bn: 'ড', sub: '' },
+        { key: 'f', bn: 'ঢ', sub: '' },
+        { key: 'g', bn: 'গ', sub: '' },
+        { key: 'h', bn: 'হ', sub: '' },
+        { key: 'j', bn: 'জ', sub: '' },
+        { key: 'k', bn: 'ক', sub: '' },
+        { key: 'l', bn: 'ল', sub: '' }
       ],
       [
-        { key: 'z', bn: 'য', sub: 'Z' },
-        { key: 'x', bn: 'শ', sub: 'X' },
-        { key: 'c', bn: 'চ', sub: 'C' },
-        { key: 'v', bn: 'ভ', sub: 'V' },
-        { key: 'b', bn: 'ব', sub: 'B' },
-        { key: 'n', bn: 'ন', sub: 'N' },
-        { key: 'm', bn: 'ম', sub: 'M' }
+        { key: 'z', bn: 'য', sub: '' },
+        { key: 'x', bn: 'শ', sub: '' },
+        { key: 'c', bn: 'চ', sub: '' },
+        { key: 'v', bn: 'ভ', sub: '' },
+        { key: 'b', bn: 'ব', sub: '' },
+        { key: 'n', bn: 'ন', sub: '' },
+        { key: 'm', bn: 'ম', sub: '' },
+        { key: 'Backspace', bn: '⌫', sub: '', wide: true, isMod: true }
       ],
       [
-        { key: ' ', bn: 'স্পেসবার', sub: 'Space', space: true, isMod: true }
+        { key: ',', bn: ',', sub: '', isMod: true },
+        { key: ' ', bn: 'প্রভাত', sub: '', space: true, isMod: true },
+        { key: '.', bn: '।', sub: '', isMod: true },
+        { key: 'Enter', bn: '↵', sub: '', wide: true, isMod: true }
       ]
     ]
   };
 
   const virtualKeyboardContainer = document.getElementById('virtual-keyboard');
+  let shiftActive = false;
 
   function renderVirtualKeyboard(layoutName) {
     if (!virtualKeyboardContainer) return;
@@ -1603,12 +1701,18 @@
         if (item.extraWide) btn.classList.add('keycap-extra-wide');
         if (item.space) btn.classList.add('keycap-space');
         if (item.isMod) btn.classList.add('modifier');
+        if (item.key === 'Shift' && shiftActive) btn.classList.add('shift-active');
+
+        const isAlpha = item.key.length === 1 && /[a-z]/.test(item.key);
+        const primaryText = (currentEngineMode === 'avro' && isAlpha && shiftActive)
+          ? item.bn.toUpperCase()
+          : item.bn;
 
         btn.setAttribute('data-key', item.key.toLowerCase());
 
         btn.innerHTML = `
-          <span class="key-primary">${item.bn}</span>
-          <span class="key-secondary">${item.sub}</span>
+          <span class="key-primary">${primaryText}</span>
+          ${item.sub ? `<span class="key-secondary">${item.sub}</span>` : ''}
         `;
 
         function handleKeyTrigger(e) {
@@ -1628,17 +1732,25 @@
               handleTyping();
             }
           } else if (item.key === ' ') {
-            if (currentEngineMode === 'avro' && currentCandidates.length > 0) {
+            if ((currentEngineMode === 'avro' || currentEngineMode === 'lps') && currentCandidates.length > 0) {
               commitCandidate(currentCandidates[0]);
             } else if (sandboxInput) {
               insertTextAtCursor(sandboxInput, ' ');
               handleTyping();
             }
           } else if (item.key === 'Shift') {
-            // Shift modifier
+            shiftActive = !shiftActive;
+            renderVirtualKeyboard(currentEngineMode);
+            return;
           } else {
             if (sandboxInput) {
-              const charToInsert = currentEngineMode !== 'avro' ? item.bn : item.key;
+              const isPhonetic = (currentEngineMode === 'avro' || currentEngineMode === 'lps');
+              let charToInsert = !isPhonetic ? item.bn : item.key;
+              if (currentEngineMode === 'avro' && isAlpha && shiftActive) {
+                charToInsert = charToInsert.toUpperCase();
+                shiftActive = false;
+                renderVirtualKeyboard(currentEngineMode);
+              }
               insertTextAtCursor(sandboxInput, charToInsert);
               handleTyping();
             }
