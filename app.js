@@ -2049,17 +2049,17 @@
     const isMobile = window.innerWidth <= 768 || /android|iphone|ipad|ipod|mobile/.test(userAgent);
 
     if (isMobile || userAgent.includes('android')) {
-      heroDownloadBtn.href = 'https://github.com/sintaulsiam/lekhani-android/releases/download/v0.3.4/app-arm64-v8a-release.apk';
-      if (label) label.textContent = 'Download Android APK';
-      if (meta) meta.textContent = 'v0.3.4 \u2022 32 MB';
+      heroDownloadBtn.href = 'https://github.com/sintaulsiam/lekhani-android/releases/download/v0.3.4/app-universal-release.apk';
+      if (label) label.textContent = 'Download for Android';
+      if (meta) meta.textContent = '36 MB';
     } else if (userAgent.includes('linux')) {
       heroDownloadBtn.href = '#linux-card';
-      if (label) label.textContent = 'Install for Linux (IBus / Fcitx5)';
-      if (meta) meta.textContent = 'One-liner';
+      if (label) label.textContent = 'Install for Linux';
+      if (meta) meta.textContent = 'Auto';
     } else if (userAgent.includes('windows')) {
-      heroDownloadBtn.href = '#windows-card';
+      heroDownloadBtn.href = 'https://github.com/sintaulsiam/lekhani/releases/download/v1.2.0/Lekhani-v1.2.0-Setup.exe';
       if (label) label.textContent = 'Download for Windows';
-      if (meta) meta.textContent = 'TSF Suite';
+      if (meta) meta.textContent = '16 MB';
     }
   }
 
