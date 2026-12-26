@@ -117,7 +117,7 @@
               <div class="install-pill-quick">
                 <span class="pill-label">Linux</span>
                 <div class="pill-code-scroll">
-                  <code class="pill-code" id="quick-curl-code">curl -fsSL https://raw.githubusercontent.com/sintaulsiam/lekhani/main/install.sh | bash</code>
+                  <code class="pill-code" id="quick-curl-code">curl -fsSL https://raw.githubusercontent.com/sintaulsiam/lekhani/main/get.sh | bash</code>
                 </div>
                 <button type="button" class="btn-copy-icon" id="quick-curl-copy" aria-label="Copy install command" title="Copy to clipboard">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
@@ -352,19 +352,25 @@ eac7066de06b61d0a641e52b6d10c102d444c128785b2a4102a9e3e9d79be100  app-x86_64-rel
 
             <div class="terminal-install-box">
               <div class="terminal-body">
-                <pre><code><span class="term-prompt">$</span> curl -fsSL https://raw.githubusercontent.com/sintaulsiam/lekhani/main/install.sh | bash</code></pre>
+                <pre><code><span class="term-prompt">$</span> curl -fsSL https://raw.githubusercontent.com/sintaulsiam/lekhani/main/get.sh | bash</code></pre>
                 <button type="button" class="btn-terminal-copy" id="linux-curl-copy" aria-label="Copy Linux install command">Copy</button>
               </div>
             </div>
 
-            <div class="distro-pills">
-              <div class="distro-entry">
-                <span class="distro-name">Cargo</span>
-                <code>cargo install --git https://github.com/sintaulsiam/lekhani</code>
-              </div>
-              <div class="distro-entry">
-                <span class="distro-name">Packages</span>
-                <code>packaging/ (Debian, RPM, Arch)</code>
+            <div class="download-assets-list">
+              <a href="https://github.com/sintaulsiam/lekhani/releases/latest/download/lekhani-v1.2.0-linux-x86_64.tar.gz" class="asset-download-btn">
+                <div class="asset-info">
+                  <span class="asset-name">Portable Linux (.tar.gz)</span>
+                  <span class="asset-details">Universal x86_64 &middot; 22 MB</span>
+                </div>
+                <span class="btn-download-action">Download &darr;</span>
+              </a>
+              <div class="asset-sublinks">
+                <a href="https://github.com/sintaulsiam/lekhani/releases/tag/v1.2.0" target="_blank" rel="noopener noreferrer" class="asset-sublink">Ubuntu/Debian (.deb)</a>
+                <span class="dot-sep">&middot;</span>
+                <a href="https://github.com/sintaulsiam/lekhani/releases/tag/v1.2.0" target="_blank" rel="noopener noreferrer" class="asset-sublink">Fedora/RHEL (.rpm)</a>
+                <span class="dot-sep">&middot;</span>
+                <a href="https://github.com/sintaulsiam/lekhani/releases/tag/v1.2.0" target="_blank" rel="noopener noreferrer" class="asset-sublink">Arch (.pkg.tar.zst)</a>
               </div>
             </div>
           </div>
@@ -386,16 +392,26 @@ eac7066de06b61d0a641e52b6d10c102d444c128785b2a4102a9e3e9d79be100  app-x86_64-rel
               Native Windows Text Services Framework integration with a low-level hook fallback, tray switcher, OSD indicator, and shared Rust engine.
             </p>
 
-            <div class="windows-status-box">
-              <ul class="feature-checklist">
-                <li>Native TSF composition with <code>SendInput</code> fallback</li>
-                <li>System tray switcher, OSD &amp; global hotkeys</li>
-                <li>Shared bigram memory &amp; Inno Setup installer</li>
-              </ul>
-
-              <a href="https://github.com/sintaulsiam/lekhani" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-block">
-                View desktop source on GitHub &rarr;
+            <div class="download-assets-list">
+              <a href="https://github.com/sintaulsiam/lekhani/releases/download/v1.2.0/Lekhani-v1.2.0-Setup.exe" class="asset-download-btn primary-asset">
+                <div class="asset-info">
+                  <span class="asset-name">Windows Installer (.exe)</span>
+                  <span class="asset-details">x86_64 Setup &middot; 16 MB</span>
+                </div>
+                <span class="btn-download-action">Download &darr;</span>
               </a>
+              <a href="https://github.com/sintaulsiam/lekhani/releases/download/v1.2.0/lekhani-v1.2.0-windows-x64.zip" class="asset-download-btn">
+                <div class="asset-info">
+                  <span class="asset-name">Portable ZIP (.zip)</span>
+                  <span class="asset-details">No install required &middot; 25 MB</span>
+                </div>
+                <span class="btn-download-action">Download &darr;</span>
+              </a>
+              <div class="asset-sublinks">
+                <a href="https://github.com/sintaulsiam/lekhani/releases/tag/v1.2.0" target="_blank" rel="noopener noreferrer" class="asset-sublink">Release notes (v1.2.0)</a>
+                <span class="dot-sep">&middot;</span>
+                <a href="https://github.com/sintaulsiam/lekhani" target="_blank" rel="noopener noreferrer" class="asset-sublink">Source on GitHub</a>
+              </div>
             </div>
           </div>
         </div>
@@ -794,7 +810,7 @@ eac7066de06b61d0a641e52b6d10c102d444c128785b2a4102a9e3e9d79be100  app-x86_64-rel
           <details class="faq-item">
             <summary class="faq-question">How do I install it on Linux?</summary>
             <div class="faq-answer">
-              <p>Run <code>curl -fsSL https://raw.githubusercontent.com/sintaulsiam/lekhani/main/install.sh | bash</code> for IBus/Fcitx5 setup, or build from source with <code>cargo install --git https://github.com/sintaulsiam/lekhani</code>.</p>
+              <p>Run <code>curl -fsSL https://raw.githubusercontent.com/sintaulsiam/lekhani/main/get.sh | bash</code> to auto-detect your distro and install the latest release package (Debian/Ubuntu <code>.deb</code>, Fedora/RHEL <code>.rpm</code>, Arch <code>.pkg.tar.zst</code>, or portable <code>.tar.gz</code>). Or build from source with <code>cargo install --git https://github.com/sintaulsiam/lekhani</code>.</p>
             </div>
           </details>
         </div>

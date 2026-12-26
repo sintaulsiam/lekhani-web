@@ -2100,7 +2100,7 @@
     const linuxCurlCopy = document.getElementById('linux-curl-copy');
     if (linuxCurlCopy) {
       linuxCurlCopy.addEventListener('click', () => {
-        const text = 'curl -fsSL https://raw.githubusercontent.com/sintaulsiam/lekhani/main/install.sh | bash';
+        const text = 'curl -fsSL https://raw.githubusercontent.com/sintaulsiam/lekhani/main/get.sh | bash';
         navigator.clipboard.writeText(text).then(() => {
           linuxCurlCopy.textContent = 'Copied!';
           setTimeout(() => { linuxCurlCopy.textContent = 'Copy'; }, 2000);
