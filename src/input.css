@@ -532,12 +532,19 @@ ul {
 }
 
 .desktop-shot-frame {
-  margin: 0.75rem 0 1rem;
+  margin: 0.75rem 0 1.25rem;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   overflow: hidden;
   background: #0d1117;
   aspect-ratio: 16 / 10;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  transition: border-color var(--t-fast), transform var(--t-fast);
+}
+
+.desktop-shot-frame:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
 }
 
 .desktop-shot-img {
@@ -548,21 +555,41 @@ ul {
   object-position: top center;
 }
 
+.desktop-platforms-grid .platform-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.desktop-platforms-grid .platform-card .terminal-install-box,
+.desktop-platforms-grid .platform-card .download-assets-list {
+  margin-top: auto;
+}
+
 .typing-strip-wrap {
-  margin-top: 1.25rem;
+  margin-top: 1.5rem;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   overflow: hidden;
   background: #1c1c1e;
-  max-width: 640px;
+  max-width: 680px;
   margin-left: auto;
   margin-right: auto;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
 }
 
 .typing-strip-img {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.typing-strip-caption {
+  padding: 0.6rem 1rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+  border-top: 1px solid var(--border);
+  background: var(--bg-surface);
 }
 
 .hero-shot-img {
