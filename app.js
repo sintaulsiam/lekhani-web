@@ -1843,17 +1843,17 @@
     const isMobile = window.innerWidth <= 768 || /android|iphone|ipad|ipod|mobile/.test(userAgent);
 
     if (isMobile || userAgent.includes('android')) {
-      heroDownloadBtn.href = 'https://github.com/sintaulsiam/lekhani-android/releases/download/v0.3.0/app-arm64-v8a-release.apk';
+      heroDownloadBtn.href = 'https://github.com/sintaulsiam/lekhani-android/releases/download/v0.3.4/app-arm64-v8a-release.apk';
       if (label) label.textContent = 'Download Android APK';
-      if (meta) meta.textContent = 'v0.3.0 \u2022 31 MB';
+      if (meta) meta.textContent = 'v0.3.4 \u2022 32 MB';
     } else if (userAgent.includes('linux')) {
       heroDownloadBtn.href = '#linux-card';
-      if (label) label.textContent = 'Install for Linux (Fcitx5)';
+      if (label) label.textContent = 'Install for Linux (IBus / Fcitx5)';
       if (meta) meta.textContent = 'One-liner';
     } else if (userAgent.includes('windows')) {
       heroDownloadBtn.href = '#windows-card';
       if (label) label.textContent = 'Download for Windows';
-      if (meta) meta.textContent = 'v0.3.0';
+      if (meta) meta.textContent = 'TSF Suite';
     }
   }
 
