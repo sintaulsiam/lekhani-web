@@ -531,6 +531,40 @@ ul {
   background: #000000;
 }
 
+.desktop-shot-frame {
+  margin: 0.75rem 0 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #0d1117;
+  aspect-ratio: 16 / 10;
+}
+
+.desktop-shot-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.typing-strip-wrap {
+  margin-top: 1.25rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #1c1c1e;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.typing-strip-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .hero-shot-img {
   width: 100%;
   aspect-ratio: 960 / 606;
