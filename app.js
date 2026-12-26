@@ -1775,17 +1775,76 @@
     { key: '$', bn: '৳ (টাকা চিহ্ন)', cat: 'special', exKey: '$100', exRes: '৳১০০' }
   ];
 
+  const LPS_RULES_DATA = [
+    // Vowels
+    { key: "o'", bn: 'অ', cat: 'vowels', exKey: "o'nek", exRes: 'অনেক' },
+    { key: 'a', bn: 'আ', cat: 'vowels', exKey: 'ami', exRes: 'আমি' },
+    { key: 'i', bn: 'ই', cat: 'vowels', exKey: 'iti', exRes: 'ইতি' },
+    { key: 'ii', bn: 'ঈ', cat: 'vowels', exKey: 'iid', exRes: 'ঈদ' },
+    { key: 'u', bn: 'উ', cat: 'vowels', exKey: 'upor', exRes: 'উপর' },
+    { key: 'uu', bn: 'ঊ', cat: 'vowels', exKey: 'uusha', exRes: 'ঊষা' },
+    { key: "ri'", bn: 'ঋ', cat: 'vowels', exKey: "ri'tu", exRes: 'ঋতু' },
+    { key: 'e', bn: 'এ', cat: 'vowels', exKey: 'ek', exRes: 'এক' },
+    { key: "oi'", bn: 'ঐ', cat: 'vowels', exKey: "oi'k+y'o", exRes: 'ঐক্য' },
+    { key: 'oo', bn: 'ও', cat: 'vowels', exKey: 'oor', exRes: 'ওর' },
+    { key: "ou'", bn: 'ঔ', cat: 'vowels', exKey: "ou's'odh", exRes: 'ঔষধ' },
+
+    // Kars
+    { key: 'a', bn: 'া (আ-কার)', cat: 'kars', exKey: 'bhalo', exRes: 'ভাল' },
+    { key: 'i', bn: 'ি (ই-কার)', cat: 'kars', exKey: 'ami', exRes: 'আমি' },
+    { key: 'ii', bn: 'ী (ঈ-কার)', cat: 'kars', exKey: 'nodi', exRes: 'নদী' },
+    { key: 'u', bn: 'ু (উ-কার)', cat: 'kars', exKey: 'khuub', exRes: 'খুব' },
+    { key: 'uu', bn: 'ূ (ঊ-কার)', cat: 'kars', exKey: 'duur', exRes: 'দূর' },
+    { key: "ri'", bn: 'ৃ (ঋ-কার)', cat: 'kars', exKey: "kri's'i", exRes: 'কৃষি' },
+    { key: 'e', bn: 'ে (এ-কার)', cat: 'kars', exKey: 'desh', exRes: 'দেশ' },
+    { key: "oi'", bn: 'ৈ (ঐ-কার)', cat: 'kars', exKey: "boi'", exRes: 'বৈ' },
+    { key: 'oo', bn: 'ো (ও-কার)', cat: 'kars', exKey: 'jabo', exRes: 'যাবো' },
+    { key: "ou'", bn: 'ৌ (ঔ-কার)', cat: 'kars', exKey: "bou'", exRes: 'বৌ' },
+
+    // Consonants (zero-case + ' hard-lock)
+    { key: "t' / th'", bn: 'ট / ঠ (মূর্ধন্য)', cat: 'consonants', exKey: "t'aka", exRes: 'টাকা' },
+    { key: "d' / dh'", bn: 'ড / ঢ (মূর্ধন্য)', cat: 'consonants', exKey: "d'aka", exRes: 'ডাকা' },
+    { key: "n'", bn: 'ণ (মূর্ধন্য)', cat: 'consonants', exKey: "ka'n'", exRes: 'কাণ' },
+    { key: "s'", bn: 'ষ (মূর্ধন্য)', cat: 'consonants', exKey: "s'a'r'", exRes: 'ষাঁড়' },
+    { key: "r'", bn: 'ড় (ড-এ-শূন্য-র)', cat: 'consonants', exKey: "bar'i", exRes: 'বাড়ি' },
+    { key: "j'", bn: 'য (অন্তঃস্থ য)', cat: 'consonants', exKey: 'jabo', exRes: 'যাবো' },
+    { key: "ng'", bn: 'ঙ', cat: 'consonants', exKey: "ba'ng'la", exRes: 'বাঙলা' },
+    { key: 'ch / chh', bn: 'চ / ছ', cat: 'consonants', exKey: 'chhobi', exRes: 'ছবি' },
+    { key: 'sh / s', bn: 'শ / স', cat: 'consonants', exKey: 'shobdo', exRes: 'শব্দ' },
+    { key: "y'", bn: 'য়', cat: 'consonants', exKey: 'hoy', exRes: 'হয়' },
+
+    // Conjunct & cluster control (unique to LPS!)
+    { key: '-', bn: 'ক্লাস্টার ভাঙুন (block cluster)', cat: 'juktoborno', exKey: 'kor-bo', exRes: 'করবো' },
+    { key: '+', bn: 'হসন্ত / যুক্ত করুন (force cluster)', cat: 'juktoborno', exKey: 'kor+bo', exRes: 'কর্বো' },
+    { key: 'gg', bn: 'জ্ঞ / গ্গ', cat: 'juktoborno', exKey: 'biggan', exRes: 'বিজ্ঞান' },
+    { key: 'k+s\'', bn: 'ক্ষ (exact form)', cat: 'juktoborno', exKey: "s'ik+s'a", exRes: 'শিক্ষা' },
+    { key: 'r+m', bn: 'র্ম (রেফ)', cat: 'juktoborno', exKey: 'dhormo', exRes: 'ধর্ম' },
+
+    // Special modifiers
+    { key: '^', bn: 'ঁ (চন্দ্রবিন্দু)', cat: 'special', exKey: 'ch^ad', exRes: 'চাঁদ' },
+    { key: "ng''", bn: 'ং (অনুস্বার)', cat: 'special', exKey: "bang''la", exRes: 'বাংলা' },
+    { key: "h'", bn: 'ঃ (বিসর্গ)', cat: 'special', exKey: "duh'kho", exRes: 'দুঃখ' },
+    { key: "t''", bn: 'ৎ (খণ্ড-ত)', cat: 'special', exKey: "ut''shob", exRes: 'উৎসব' },
+    { key: '\\w / \\z', bn: 'ZWJ / ZWNJ (য-ফলা / র-ফলা)', cat: 'special', exKey: "r+\\z+y'a", exRes: 'র‍্যা' }
+  ];
+
   const rulesTbody = document.getElementById('rules-tbody');
   const searchInput = document.getElementById('cheatsheet-search');
   const noRulesMsg = document.getElementById('no-rules-found');
+  const rulesCountEl = document.getElementById('rules-count');
+  const toggleAllRulesBtn = document.getElementById('toggle-all-rules-btn');
+  const DEFAULT_RULES_LIMIT = 10;
+  let activeRuleset = 'avro';
   let activeCategory = 'all';
+  let showAllRules = false;
 
   function renderRules() {
     if (!rulesTbody) return;
     const query = (searchInput ? searchInput.value.trim().toLowerCase() : '');
     rulesTbody.innerHTML = '';
 
-    const filtered = RULES_DATA.filter(item => {
+    const sourceData = activeRuleset === 'lps' ? LPS_RULES_DATA : RULES_DATA;
+    const filtered = sourceData.filter(item => {
       const matchCat = (activeCategory === 'all' || item.cat === activeCategory);
       if (!matchCat) return false;
       if (!query) return true;
@@ -1799,27 +1858,62 @@
 
     if (filtered.length === 0) {
       if (noRulesMsg) noRulesMsg.classList.remove('hidden');
+      if (rulesCountEl) rulesCountEl.textContent = '';
+      if (toggleAllRulesBtn) toggleAllRulesBtn.classList.add('hidden');
       return;
     }
 
     if (noRulesMsg) noRulesMsg.classList.add('hidden');
 
-    filtered.forEach(item => {
+    const shouldCap = !showAllRules && activeCategory === 'all' && !query && filtered.length > DEFAULT_RULES_LIMIT;
+    const visible = shouldCap ? filtered.slice(0, DEFAULT_RULES_LIMIT) : filtered;
+
+    visible.forEach(item => {
       const tr = document.createElement('tr');
       tr.innerHTML = `
         <td><code class="key-code">${item.key}</code></td>
         <td><span class="bn-char">${item.bn}</span></td>
-        <td><span class="category-tag">${item.cat.toUpperCase()}</span></td>
+        <td><span class="category-tag">${item.cat}</span></td>
         <td><span class="ex-key">${item.exKey}</span></td>
         <td><span class="ex-result">${item.exRes}</span></td>
       `;
       rulesTbody.appendChild(tr);
+    });
+
+    if (rulesCountEl) {
+      rulesCountEl.textContent = `Showing ${visible.length} of ${filtered.length} rules`;
+    }
+    if (toggleAllRulesBtn) {
+      const canToggle = activeCategory === 'all' && !query && filtered.length > DEFAULT_RULES_LIMIT;
+      toggleAllRulesBtn.classList.toggle('hidden', !canToggle);
+      toggleAllRulesBtn.textContent = showAllRules ? 'Show fewer' : `Show all ${filtered.length} rules`;
+    }
+  }
+
+  if (toggleAllRulesBtn) {
+    toggleAllRulesBtn.addEventListener('click', () => {
+      showAllRules = !showAllRules;
+      renderRules();
     });
   }
 
   if (searchInput) {
     searchInput.addEventListener('input', renderRules);
   }
+
+  document.querySelectorAll('.rules-mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.rules-mode-btn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      activeRuleset = btn.getAttribute('data-ruleset') || 'avro';
+      showAllRules = false;
+      renderRules();
+    });
+  });
 
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
