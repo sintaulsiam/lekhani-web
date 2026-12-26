@@ -546,6 +546,8 @@ ul {
 
 .comparison-table-wrap {
   max-height: none;
+  overflow-x: auto;
+  overflow-y: hidden;
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -1485,6 +1487,46 @@ ul {
 .table-responsive {
   overflow: auto;
   max-height: 440px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.table-responsive::-webkit-scrollbar,
+.comparison-table-wrap::-webkit-scrollbar,
+.pill-code-scroll::-webkit-scrollbar,
+.checksum-pre::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.table-responsive::-webkit-scrollbar-track,
+.comparison-table-wrap::-webkit-scrollbar-track,
+.pill-code-scroll::-webkit-scrollbar-track,
+.checksum-pre::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.table-responsive::-webkit-scrollbar-thumb,
+.comparison-table-wrap::-webkit-scrollbar-thumb,
+.pill-code-scroll::-webkit-scrollbar-thumb,
+.checksum-pre::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover,
+.comparison-table-wrap::-webkit-scrollbar-thumb:hover,
+.pill-code-scroll::-webkit-scrollbar-thumb:hover,
+.checksum-pre::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+.pill-code-scroll {
+  scrollbar-width: none;
+}
+
+.pill-code-scroll::-webkit-scrollbar {
+  display: none;
 }
 
 .rules-table {
