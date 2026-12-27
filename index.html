@@ -68,7 +68,7 @@
     </nav>
 
     <!-- Mobile Drawer Menu -->
-    <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true" inert>
       <div class="mobile-nav-list container">
         <a href="#sandbox" class="mobile-nav-item"><span>Live Sandbox</span><span class="nav-arrow">&rarr;</span></a>
         <a href="#download" class="mobile-nav-item"><span>Download</span><span class="nav-arrow">&rarr;</span></a>
@@ -186,7 +186,7 @@
 
             <div class="toolbar-group options-group">
               <label class="sound-toggle" title="Toggle click sound">
-                <input type="checkbox" id="sound-checkbox">
+                <input type="checkbox" id="sound-checkbox" checked>
                 <span class="sound-toggle-text">Sound</span>
               </label>
               <button type="button" class="btn btn-ghost btn-sm" id="clear-sandbox-btn" title="Clear text">Clear</button>
@@ -205,6 +205,7 @@
               <textarea
                 id="sandbox-input"
                 rows="4"
+                aria-label="Bengali typing sandbox input"
                 placeholder="Type phonetically here, e.g. ami banglay gaan gai..."
                 autocomplete="off"
                 autocorrect="off"
@@ -235,7 +236,7 @@
               <span class="hud-val" id="hud-latency">0.0 &mu;s</span>
             </div>
             <div class="hud-item">
-              <span class="hud-label">Unicode</span>
+              <span class="hud-label">Encoding</span>
               <span class="hud-val">Unicode</span>
             </div>
             <div class="hud-item">
@@ -297,7 +298,6 @@
               <details class="checksums-accordion">
                 <summary>
                   <span>Smaller CPU builds &amp; checksums</span>
-                  <button type="button" class="btn-copy-checksum" id="copy-checksums-btn" aria-label="Copy SHA-256 checksums">Copy all</button>
                 </summary>
                 <div class="secondary-assets" style="padding: 8px 0 6px;">
                   <a href="https://github.com/sintaulsiam/lekhani-android/releases/download/v0.3.4/app-arm64-v8a-release.apk" class="asset-sublink">ARM64 (32 MB)</a>
@@ -305,6 +305,7 @@
                   <a href="https://github.com/sintaulsiam/lekhani-android/releases/download/v0.3.4/app-armeabi-v7a-release.apk" class="asset-sublink">Older 32-bit (31 MB)</a>
                   <span class="dot-sep">&middot;</span>
                   <a href="https://github.com/sintaulsiam/lekhani-android/releases/download/v0.3.4/app-x86_64-release.apk" class="asset-sublink">x86_64 (32 MB)</a>
+                  <button type="button" class="btn-copy-checksum" id="copy-checksums-btn" aria-label="Copy SHA-256 checksums">Copy all</button>
                 </div>
                 <pre class="checksum-pre"><code id="release-checksums-code"># ARM64-v8a
 8d12feaa921ad05db000225528019c5882be4a50224dc3fde0954752bd3e3544  app-arm64-v8a-release.apk
@@ -353,7 +354,7 @@ a6eef6a365d76bd9808fd8fd37b3162c7e2562c0545752b4ab5b57e21331e5d6  app-armeabi-v7
             </p>
 
             <figure class="desktop-shot-frame">
-              <img src="assets/screenshots/linux_settings.webp" alt="Lekhani Settings running on Linux with Fcitx5" loading="lazy" class="desktop-shot-img">
+              <img src="assets/screenshots/linux_settings.webp" alt="Lekhani Settings running on Linux with Fcitx5" loading="lazy" width="1032" height="780" class="desktop-shot-img">
             </figure>
 
             <div class="terminal-install-box">
@@ -402,7 +403,7 @@ a6eef6a365d76bd9808fd8fd37b3162c7e2562c0545752b4ab5b57e21331e5d6  app-armeabi-v7
             </p>
 
             <figure class="desktop-shot-frame">
-              <img src="assets/screenshots/windows_settings.webp" alt="Lekhani Settings running on Windows with TSF active" loading="lazy" class="desktop-shot-img">
+              <img src="assets/screenshots/windows_settings.webp" alt="Lekhani Settings running on Windows with TSF active" loading="lazy" width="942" height="614" class="desktop-shot-img">
             </figure>
 
             <div class="download-assets-list">
@@ -431,7 +432,7 @@ a6eef6a365d76bd9808fd8fd37b3162c7e2562c0545752b4ab5b57e21331e5d6  app-armeabi-v7
         </div>
 
         <figure class="typing-strip-wrap">
-          <img src="assets/screenshots/windows_typing.webp" alt="Lekhani typing Bengali in Windows Notepad with candidate bar and floating topbar" loading="lazy" class="typing-strip-img">
+          <img src="assets/screenshots/windows_typing.webp" alt="Lekhani typing Bengali in Windows Notepad with candidate bar and floating topbar" loading="lazy" width="640" height="170" class="typing-strip-img">
           <figcaption class="typing-strip-caption">Floating suggestion bar &amp; quick switcher while typing Bengali on desktop</figcaption>
         </figure>
       </div>
@@ -611,7 +612,7 @@ a6eef6a365d76bd9808fd8fd37b3162c7e2562c0545752b4ab5b57e21331e5d6  app-armeabi-v7
           <div class="cheatsheet-toolbar">
             <div class="search-input-wrapper">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-              <input type="text" id="cheatsheet-search" placeholder="Search 'kkh', 'ক্ষ', 'rri', 'ঋ'..." autocomplete="off">
+              <input type="text" id="cheatsheet-search" aria-label="Search phonetic typing rules" placeholder="Search 'kkh', 'ক্ষ', 'rri', 'ঋ'..." autocomplete="off">
             </div>
 
             <div class="filter-tabs">
@@ -765,8 +766,8 @@ a6eef6a365d76bd9808fd8fd37b3162c7e2562c0545752b4ab5b57e21331e5d6  app-armeabi-v7
             </div>
             <p class="crate-desc">Pure Rust Avro phonetic grammar parser with 11 ns/char throughput and optional WASM bindings.</p>
             <div class="code-snippet-box">
-              <pre><code>lekhani-parser = "0.3"</code></pre>
-              <button type="button" class="btn-terminal-copy btn-crate-copy" data-copy='lekhani-parser = "0.3"' aria-label="Copy lekhani-parser dependency">Copy</button>
+              <pre><code>lekhani-parser = "1.2.4"</code></pre>
+              <button type="button" class="btn-terminal-copy btn-crate-copy" data-copy='lekhani-parser = "1.2.4"' aria-label="Copy lekhani-parser dependency">Copy</button>
             </div>
           </div>
 
@@ -777,8 +778,8 @@ a6eef6a365d76bd9808fd8fd37b3162c7e2562c0545752b4ab5b57e21331e5d6  app-armeabi-v7
             </div>
             <p class="crate-desc">On-device N-gram language model, contextual homophone ranker, and next-word predictor.</p>
             <div class="code-snippet-box">
-              <pre><code>lekhani-ai = "0.3"</code></pre>
-              <button type="button" class="btn-terminal-copy btn-crate-copy" data-copy='lekhani-ai = "0.3"' aria-label="Copy lekhani-ai dependency">Copy</button>
+              <pre><code>lekhani-ai = "1.2.4"</code></pre>
+              <button type="button" class="btn-terminal-copy btn-crate-copy" data-copy='lekhani-ai = "1.2.4"' aria-label="Copy lekhani-ai dependency">Copy</button>
             </div>
           </div>
 
@@ -789,8 +790,8 @@ a6eef6a365d76bd9808fd8fd37b3162c7e2562c0545752b4ab5b57e21331e5d6  app-armeabi-v7
             </div>
             <p class="crate-desc">Headless Bengali IME state machine, candidate ranking, compact prefix Trie, and autocorrect pipeline.</p>
             <div class="code-snippet-box">
-              <pre><code>lekhani-core = "0.3"</code></pre>
-              <button type="button" class="btn-terminal-copy btn-crate-copy" data-copy='lekhani-core = "0.3"' aria-label="Copy lekhani-core dependency">Copy</button>
+              <pre><code>lekhani-core = "1.2.4"</code></pre>
+              <button type="button" class="btn-terminal-copy btn-crate-copy" data-copy='lekhani-core = "1.2.4"' aria-label="Copy lekhani-core dependency">Copy</button>
             </div>
           </div>
         </div>
@@ -829,7 +830,7 @@ a6eef6a365d76bd9808fd8fd37b3162c7e2562c0545752b4ab5b57e21331e5d6  app-armeabi-v7
           <details class="faq-item">
             <summary class="faq-question">How do I install it on Linux?</summary>
             <div class="faq-answer">
-              <p>Run <code>curl -fsSL https://raw.githubusercontent.com/sintaulsiam/lekhani/main/get.sh | bash</code> to auto-detect your distro and install the latest release package (Debian/Ubuntu <code>.deb</code>, Fedora/RHEL <code>.rpm</code>, Arch <code>.pkg.tar.zst</code>, or portable <code>.tar.gz</code>). Or build from source with <code>cargo install --git https://github.com/sintaulsiam/lekhani</code>.</p>
+              <p>Run <code>curl -fsSL https://raw.githubusercontent.com/sintaulsiam/lekhani/main/get.sh | bash</code> to auto-detect your distro and install the latest release package (Debian/Ubuntu <code>.deb</code>, Fedora/RHEL <code>.rpm</code>, Arch <code>.pkg.tar.zst</code>, or portable <code>.tar.gz</code>). Or build from source with <code>git clone https://github.com/sintaulsiam/lekhani &amp;&amp; cd lekhani &amp;&amp; ./install.sh --all</code> (CLI only: <code>cargo install --git https://github.com/sintaulsiam/lekhani lekhani-cli</code>).</p>
             </div>
           </details>
         </div>
@@ -857,7 +858,7 @@ a6eef6a365d76bd9808fd8fd37b3162c7e2562c0545752b4ab5b57e21331e5d6  app-armeabi-v7
           <span class="dot-sep">&middot;</span>
           <span>GPL-3.0</span>
           <span class="dot-sep">&middot;</span>
-          <a href="https://github.com/sintaulsiam" target="_blank" rel="noopener noreferrer">Sintatul Siam</a>
+          <a href="https://github.com/sintaulsiam" target="_blank" rel="noopener noreferrer">Sintaul Mahdi Siam</a>
         </div>
       </div>
 
@@ -875,7 +876,7 @@ a6eef6a365d76bd9808fd8fd37b3162c7e2562c0545752b4ab5b57e21331e5d6  app-armeabi-v7
         <h4 class="footer-heading">Documentation</h4>
         <ul class="footer-ul">
           <li><a href="https://github.com/sintaulsiam/lekhani/blob/main/docs/TYPING_GUIDE.md" target="_blank" rel="noopener noreferrer">Typing Guide</a></li>
-          <li><a href="https://github.com/sintaulsiam/lekhani-android/blob/main/LAYOUT_PROBAHO.md" target="_blank" rel="noopener noreferrer">Probaho Spec</a></li>
+          <li><a href="https://github.com/sintaulsiam/lekhani-android/blob/main/docs/LAYOUT_PROBAHO.md" target="_blank" rel="noopener noreferrer">Probaho Spec</a></li>
           <li><a href="https://github.com/sintaulsiam/lekhani/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Architecture</a></li>
           <li><a href="https://github.com/sintaulsiam/lekhani/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
         </ul>

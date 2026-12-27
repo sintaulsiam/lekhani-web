@@ -20,7 +20,7 @@
     "lekhani",
     "rust"
   ],
-  "author": "Sintatul Siam",
+  "author": "Sintaul Mahdi Siam",
   "license": "GPL-3.0",
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.3",

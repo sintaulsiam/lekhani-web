@@ -611,7 +611,6 @@
     "কম"
   ],
   "boro": [
-    "বড়",
     "বড়"
   ],
   "choto": [
@@ -678,7 +677,6 @@
     "পরিবারে"
   ],
   "bari": [
-    "বাড়ি",
     "বাড়ি"
   ],
   "ghor": [
@@ -704,7 +702,6 @@
     "নদীর"
   ],
   "pahar": [
-    "পাহাড়",
     "পাহাড়"
   ],
   "akash": [
@@ -778,7 +775,6 @@
     "কলেজ"
   ],
   "university": [
-    "বিশ্ববিদ্যালয়",
     "বিশ্ববিদ্যালয়"
   ],
   "biddut": [
@@ -861,14 +857,12 @@
     "কিবোর্ড"
   ],
   "gari": [
-    "গাড়ি",
     "গাড়ি"
   ],
   "taka": [
     "টাকা"
   ],
   "poisha": [
-    "পয়সা",
     "পয়সা"
   ],
   "shadhona": [
@@ -912,7 +906,6 @@
     "লেখা"
   ],
   "porha": [
-    "পড়া",
     "পড়া"
   ],
   "prothom": [
@@ -954,7 +947,7 @@
     'e': 'ে',
     'oi': 'ৈ', 'OI': 'ৈ',
     'o': 'ো', 'O': 'ো',
-    'ou': 'ৌ', 'OU': 'ঔ'
+    'ou': 'ৌ', 'OU': 'ৌ'
   };
 
   const CONJUNCTS = [
@@ -963,7 +956,6 @@
     ['ngkh', 'ঙ্খ'],
     ['nggh', 'ঙ্ঘ'],
     ['shch', 'শ্চ'],
-    ['shch', 'শ্ছ'],
     ['shth', 'ষ্ঠ'],
     ['shTh', 'ষ্ঠ'],
     ['kkh', 'ক্ষ'],
@@ -1319,7 +1311,11 @@
     currentCandidates.slice(0, 5).forEach((cand, idx) => {
       const span = document.createElement('span');
       span.className = `candidate-item ${idx === 0 ? 'active' : ''}`;
-      span.innerHTML = `<span class="candidate-num">${idx + 1}</span> ${cand}`;
+      const num = document.createElement('span');
+      num.className = 'candidate-num';
+      num.textContent = String(idx + 1);
+      span.appendChild(num);
+      span.appendChild(document.createTextNode(' ' + cand));
       span.addEventListener('click', () => {
         commitCandidate(cand);
         sandboxInput.focus();
@@ -1360,9 +1356,9 @@
     'q': 'া', 'w': 'ি', 'e': 'ী', 'r': 'ু', 't': 'ে',
     'y': 'ত', 'u': 'থ', 'i': 'দ', 'o': 'ধ', 'p': 'ন',
     'a': 'ৈ', 's': 'ো', 'd': 'ৌ', 'f': 'ৃ', 'g': '্',
-    'h': 'প', 'j': 'ফ', 'k': 'ব', 'l': 'ভ', ';': 'ম',
+    'h': 'প', 'j': 'ব', 'k': 'ম', 'l': 'র', ';': 'ভ',
     'z': 'ট', 'x': 'ঠ', 'c': 'ড', 'v': 'ঢ', 'b': 'ণ',
-    'n': 'র', 'm': 'ল', ',': 'স', '.': '।', '/': '?'
+    'n': 'র', 'm': 'ল', ',': ',', '.': '।', '/': '?'
   };
 
   const PROBHAT_KEYMAP = {
@@ -1370,13 +1366,13 @@
     'y': 'ঠ', 'u': 'ু', 'i': 'ি', 'o': 'ো', 'p': 'প',
     'a': 'া', 's': 'স', 'd': 'ড', 'f': 'ঢ', 'g': 'গ',
     'h': 'হ', 'j': 'জ', 'k': 'ক', 'l': 'ল', ';': ';',
-    'z': 'য', 'x': 'শ', 'c': 'চ', 'v': 'ভ', 'b': 'ব',
+    'z': 'য', 'x': 'শ', 'c': 'চ', 'v': 'আ', 'b': 'ব',
     'n': 'ন', 'm': 'ম', ',': ',', '.': '।',
     'Q': 'ধ', 'W': 'দ', 'E': 'ৈ', 'R': 'ড়', 'T': 'ঠ',
     'Y': 'ট', 'U': 'ূ', 'I': 'ী', 'O': 'ৌ', 'P': 'ফ',
     'A': 'অ', 'S': 'ষ', 'D': 'ঢ', 'F': 'ড', 'G': 'ঘ',
     'H': 'ঃ', 'J': 'ঝ', 'K': 'খ', 'L': 'ঋ', ':': ':',
-    'Z': 'য়', 'X': 'ষ', 'C': 'ছ', 'V': 'ভ', 'B': 'ভ',
+    'Z': 'য়', 'X': 'ষ', 'C': 'ছ', 'V': 'ঋ', 'B': 'ভ',
     'N': 'ণ', 'M': 'ঙ'
   };
 
@@ -1444,8 +1440,8 @@
       playMechanicalClick();
       highlightKeycap(e.key);
 
-      // In Avro mode: Space commits Candidate 1
-      if (currentEngineMode === 'avro') {
+      // In Avro / LPS phonetic mode: Space commits Candidate 1, 1-5 picks a candidate
+      if (currentEngineMode === 'avro' || currentEngineMode === 'lps') {
         if (e.key === ' ' && currentCandidates.length > 0) {
           e.preventDefault();
           commitCandidate(currentCandidates[0]);
@@ -1493,12 +1489,14 @@
     btn.addEventListener('click', () => {
       const phrase = btn.getAttribute('data-phrase');
       if (phrase && sandboxInput) {
+        const t0 = performance.now();
         const words = phrase.split(' ');
         const translated = words.map(w => getPhoneticCandidates(w)[0] || w).join(' ');
+        const realUs = (performance.now() - t0) * 1000;
         sandboxInput.value = translated + ' ';
         sandboxInput.focus();
         keystrokeCount += phrase.length;
-        updateHUD(24.5);
+        updateHUD(realUs);
         playMechanicalClick();
       }
     });
@@ -1665,7 +1663,7 @@
         { key: 'z', bn: 'য', sub: '' },
         { key: 'x', bn: 'শ', sub: '' },
         { key: 'c', bn: 'চ', sub: '' },
-        { key: 'v', bn: 'ভ', sub: '' },
+        { key: 'v', bn: 'আ', sub: '' },
         { key: 'b', bn: 'ব', sub: '' },
         { key: 'n', bn: 'ন', sub: '' },
         { key: 'm', bn: 'ম', sub: '' },
@@ -1782,14 +1780,19 @@
 
   const LAYOUT_PLACEHOLDERS = {
     avro: "Type phonetically in English (e.g. 'ami banglay gaan gai' or 'amra shobai shadhin'). Press Space or 1-5 to commit...",
+    lps: "Zero-case LPS Phonetic active: type lowercase (e.g. 'ami bangla'). Press Space or 1-5 to commit...",
     probaho: "Lekhani Flow (প্রবাহ) layout active: type using physical keys or on-screen keycaps...",
-    probhat: "Probhat (प्रभात) layout active: type using physical keys or on-screen keycaps..."
+    probhat: "Probhat (প্রভাত) layout active: type using physical keys or on-screen keycaps..."
   };
 
   document.querySelectorAll('.layout-pill').forEach(pill => {
     pill.addEventListener('click', () => {
-      document.querySelectorAll('.layout-pill').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.layout-pill').forEach(p => {
+        p.classList.remove('active');
+        p.setAttribute('aria-selected', 'false');
+      });
       pill.classList.add('active');
+      pill.setAttribute('aria-selected', 'true');
       const layout = pill.getAttribute('data-layout');
       renderVirtualKeyboard(layout);
       if (sandboxInput && LAYOUT_PLACEHOLDERS[layout]) {
@@ -1814,7 +1817,7 @@
     { key: 'e / E', bn: 'এ', cat: 'vowels', exKey: 'ek', exRes: 'এক' },
     { key: 'oi / OI', bn: 'ঐ', cat: 'vowels', exKey: 'oikyo', exRes: 'ঐক্য' },
     { key: 'o / O', bn: 'ও', cat: 'vowels', exKey: 'or', exRes: 'ওর' },
-    { key: 'ou / OU', bn: 'ঔ', cat: 'vowels', exKey: 'oushokh', exRes: 'ঔষধ' },
+    { key: 'ou / OU', bn: 'ঔ', cat: 'vowels', exKey: 'ouShodh', exRes: 'ঔষধ' },
 
     // Kars
     { key: 'a / aa / A', bn: 'া (আ-কার)', cat: 'kars', exKey: 'ka', exRes: 'কা' },
@@ -1838,7 +1841,7 @@
     { key: 'Ch', bn: 'ছ', cat: 'consonants', exKey: 'Chobi', exRes: 'ছবি' },
     { key: 'j', bn: 'জ', cat: 'consonants', exKey: 'jol', exRes: 'জল' },
     { key: 'jh', bn: 'ঝ', cat: 'consonants', exKey: 'jhor', exRes: 'ঝড়' },
-    { key: 'NG', bn: 'ঞ', cat: 'consonants', exKey: 'miya', exRes: 'মিঞা' },
+    { key: 'NG', bn: 'ঞ', cat: 'consonants', exKey: 'miNGa', exRes: 'মিঞা' },
     { key: 'T', bn: 'ট', cat: 'consonants', exKey: 'Taka', exRes: 'টাকা' },
     { key: 'Th', bn: 'ঠ', cat: 'consonants', exKey: 'Thik', exRes: 'ঠিক' },
     { key: 'D', bn: 'ড', cat: 'consonants', exKey: 'Daak', exRes: 'ডাক' },
@@ -1858,8 +1861,8 @@
     { key: 'r', bn: 'র', cat: 'consonants', exKey: 'raat', exRes: 'রাত' },
     { key: 'l', bn: 'ল', cat: 'consonants', exKey: 'lal', exRes: 'লাল' },
     { key: 'sh / S', bn: 'শ', cat: 'consonants', exKey: 'shanti', exRes: 'শান্তি' },
-    { key: 'Sh', bn: 'ষ', cat: 'consonants', exKey: 'koshTo', exRes: 'কষ্ট' },
-    { key: 's', bn: 'স', cat: 'consonants', exKey: 'shob', exRes: 'সব' },
+    { key: 'Sh', bn: 'ষ', cat: 'consonants', exKey: 'koShTo', exRes: 'কষ্ট' },
+    { key: 's', bn: 'স', cat: 'consonants', exKey: 'sob', exRes: 'সব' },
     { key: 'h', bn: 'হ', cat: 'consonants', exKey: 'haat', exRes: 'হাত' },
     { key: 'R', bn: 'ড়', cat: 'consonants', exKey: 'boRo', exRes: 'বড়' },
     { key: 'Rh', bn: 'ঢ়', cat: 'consonants', exKey: 'aaRhaee', exRes: 'আঢ়াই' },
@@ -2046,7 +2049,7 @@
 
     const label = heroDownloadBtn.querySelector('.btn-text') || heroDownloadBtn.querySelector('span');
     const meta = heroDownloadBtn.querySelector('.cta-meta');
-    const isMobile = window.innerWidth <= 768 || /android|iphone|ipad|ipod|mobile/.test(userAgent);
+    const isMobile = /android|iphone|ipad|ipod|mobile/.test(userAgent);
 
     if (isMobile || userAgent.includes('android')) {
       heroDownloadBtn.href = 'https://github.com/sintaulsiam/lekhani-android/releases/download/v0.3.4/app-universal-release.apk';
@@ -2073,6 +2076,7 @@
       toggleBtn.classList.toggle('active', isOpen);
       toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       drawer.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+      drawer.inert = !isOpen;
     });
 
     document.querySelectorAll('.mobile-nav-item').forEach(item => {
@@ -2081,16 +2085,22 @@
         toggleBtn.classList.remove('active');
         toggleBtn.setAttribute('aria-expanded', 'false');
         drawer.setAttribute('aria-hidden', 'true');
+        drawer.inert = true;
       });
     });
   }
 
   function setupClipboardButtons() {
+    function copyText(text, onSuccess) {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+      navigator.clipboard.writeText(text).then(onSuccess).catch(() => {});
+    }
+
     const curlCopyBtn = document.getElementById('quick-curl-copy');
     if (curlCopyBtn) {
       curlCopyBtn.addEventListener('click', () => {
         const code = document.getElementById('quick-curl-code').textContent;
-        navigator.clipboard.writeText(code).then(() => {
+        copyText(code, () => {
           curlCopyBtn.style.color = '#00e5b8';
           setTimeout(() => { curlCopyBtn.style.color = ''; }, 2000);
         });
@@ -2101,7 +2111,7 @@
     if (linuxCurlCopy) {
       linuxCurlCopy.addEventListener('click', () => {
         const text = 'curl -fsSL https://raw.githubusercontent.com/sintaulsiam/lekhani/main/get.sh | bash';
-        navigator.clipboard.writeText(text).then(() => {
+        copyText(text, () => {
           linuxCurlCopy.textContent = 'Copied!';
           setTimeout(() => { linuxCurlCopy.textContent = 'Copy'; }, 2000);
         });
@@ -2114,11 +2124,11 @@
         e.stopPropagation();
         const codeElem = document.getElementById('release-checksums-code');
         const text = codeElem ? codeElem.textContent : '';
-        navigator.clipboard.writeText(text).then(() => {
+        copyText(text, () => {
           checksumCopyBtn.textContent = 'Copied!';
           checksumCopyBtn.style.color = '#00e5b8';
           setTimeout(() => {
-            checksumCopyBtn.textContent = 'Copy All';
+            checksumCopyBtn.textContent = 'Copy all';
             checksumCopyBtn.style.color = '';
           }, 2000);
         });
@@ -2130,7 +2140,7 @@
         e.stopPropagation();
         const snippet = btn.getAttribute('data-copy');
         if (snippet) {
-          navigator.clipboard.writeText(snippet).then(() => {
+          copyText(snippet, () => {
             const originalText = btn.textContent;
             btn.textContent = 'Copied!';
             btn.style.backgroundColor = '#00e5b8';
@@ -2226,10 +2236,6 @@
     });
 
     revealTargets.forEach((el) => observer.observe(el));
-    staggerParents.forEach((parent) => {
-      observer.observe(parent);
-      Array.from(parent.children).forEach((child) => observer.observe(child));
-    });
   }
 
   /* ==========================================================================
