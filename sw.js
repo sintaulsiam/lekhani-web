@@ -1,5 +1,5 @@
 // Lekhani Web Service Worker — Versioned offline cache for static site & WASM demo.
-const CACHE_NAME = 'lekhani-web-v2';
+const CACHE_NAME = 'lekhani-web-v3';
 const PRECACHE_URLS = [
   './',
   './index.html',
