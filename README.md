@@ -1,6 +1,6 @@
 # Lekhani Web (লেখনী ওয়েবসাইট)
 
-Official showcase and direct download hub for the [Lekhani (লেখনী)](https://github.com/sintaulsiam/lekhani) Bengali Input Method Suite for Android, Linux, and Windows.
+Official showcase and direct download hub for **Lekhani (লেখনী)** — a product by **Syntenium** — for Android, Linux, and Windows ([source](https://github.com/sintaulsiam/lekhani)).
 
 ---
 
