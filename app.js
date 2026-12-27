@@ -1262,6 +1262,7 @@
         parseLpsJson: mod.parse_lps_json,
       };
       if (hudEngineEl) hudEngineEl.textContent = 'Rust WASM (v1.2.4)';
+      refreshRulesFromWasm();
       // Re-run current buffer if user already typed something before WASM loaded
       if (sandboxInput && sandboxInput.value.trim().length > 0) handleTyping();
     } catch (err) {
@@ -1269,6 +1270,33 @@
       if (hudEngineEl) hudEngineEl.textContent = 'JS fallback';
     }
   })();
+
+  function refreshRulesFromWasm() {
+    if (!wasmApi) return;
+    let changed = false;
+    const isPlainToken = (s) => typeof s === 'string' && s.length > 0 && /^[\x21-\x7E]+$/.test(s) && !s.includes('+') && !s.includes('/');
+    for (const item of RULES_DATA) {
+      if (!isPlainToken(item.exKey)) continue;
+      try {
+        const live = wasmApi.parseAvro(item.exKey);
+        if (live && live !== item.exRes) {
+          item.exRes = live;
+          changed = true;
+        }
+      } catch (_) {}
+    }
+    for (const item of LPS_RULES_DATA) {
+      if (!isPlainToken(item.exKey)) continue;
+      try {
+        const parsed = JSON.parse(wasmApi.parseLpsJson(item.exKey));
+        if (Array.isArray(parsed) && parsed[0] && parsed[0] !== item.exRes) {
+          item.exRes = parsed[0];
+          changed = true;
+        }
+      } catch (_) {}
+    }
+    if (changed) renderRules();
+  }
 
   function getPhoneticCandidates(word) {
     if (!word) return [];
