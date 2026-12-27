@@ -1765,16 +1765,18 @@
   }
 
   function highlightKeycap(key) {
-    if (!key) return;
+    if (!key || !virtualKeyboardContainer) return;
     const lower = key.toLowerCase();
-    const btn = virtualKeyboardContainer.querySelector(`.keycap[data-key="${lower}"]`);
+    const esc = (typeof CSS !== 'undefined' && CSS.escape) ? CSS.escape(lower) : lower.replace(/["\\]/g, '\\$&');
+    const btn = virtualKeyboardContainer.querySelector(`.keycap[data-key="${esc}"]`);
     if (btn) btn.classList.add('pressed');
   }
 
   function unhighlightKeycap(key) {
-    if (!key) return;
+    if (!key || !virtualKeyboardContainer) return;
     const lower = key.toLowerCase();
-    const btn = virtualKeyboardContainer.querySelector(`.keycap[data-key="${lower}"]`);
+    const esc = (typeof CSS !== 'undefined' && CSS.escape) ? CSS.escape(lower) : lower.replace(/["\\]/g, '\\$&');
+    const btn = virtualKeyboardContainer.querySelector(`.keycap[data-key="${esc}"]`);
     if (btn) btn.classList.remove('pressed');
   }
 
@@ -2052,7 +2054,7 @@
     const isMobile = /android|iphone|ipad|ipod|mobile/.test(userAgent);
 
     if (isMobile || userAgent.includes('android')) {
-      heroDownloadBtn.href = 'https://github.com/sintaulsiam/lekhani-android/releases/download/v0.3.4/app-universal-release.apk';
+      heroDownloadBtn.href = 'https://github.com/sintaulsiam/lekhani-android/releases/download/v0.3.5/lekhani-v0.3.5-universal.apk';
       if (label) label.textContent = 'Download for Android';
       if (meta) meta.textContent = '36 MB';
     } else if (userAgent.includes('linux')) {
@@ -2099,7 +2101,9 @@
     const curlCopyBtn = document.getElementById('quick-curl-copy');
     if (curlCopyBtn) {
       curlCopyBtn.addEventListener('click', () => {
-        const code = document.getElementById('quick-curl-code').textContent;
+        const codeEl = document.getElementById('quick-curl-code');
+        const code = codeEl ? codeEl.textContent : '';
+        if (!code) return;
         copyText(code, () => {
           curlCopyBtn.style.color = '#00e5b8';
           setTimeout(() => { curlCopyBtn.style.color = ''; }, 2000);
