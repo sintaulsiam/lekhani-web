@@ -1,35 +1,39 @@
-# Lekhani Web (লেখনী ওয়েবসাইট)
+# Lekhani Web
 
-Official showcase and direct download hub for **Lekhani (লেখনী)** — a product by **Syntenium** — for Android, Linux, and Windows ([source](https://github.com/sintaulsiam/lekhani)).
+Official product site and download hub for **Lekhani (লেখনী)** — a product by **Syntenium** — for Android, Linux, and Windows.
 
----
+Live site: [sintaulsiam.github.io/lekhani-web](https://sintaulsiam.github.io/lekhani-web/)
 
-## ⚡ Highlights
+## What's included
 
-- **Live Browser Typing Sandbox**: Real-time phonetic transliteration & candidate strip emulator matching Avro phonetic rules and Bangla Academy standards.
-- **Direct GitHub Releases**: One-click download links for verified APKs (`arm64-v8a`, `universal`, `armeabi-v7a`, `x86_64`) and automated Linux install scripts.
-- **Tactile Keycaps & Audio Synthesizer**: Interactive on-screen mechanical keyboard with synthesized Web Audio switch clicks.
-- **Searchable Phonetic Rules Cheatsheet**: Fast real-time lookup for vowels, consonants, kars, and complex conjuncts (*যুক্তবর্ণ*).
-- **Hard Benchmarks**: Transparent performance telemetry comparisons (&lt; 100 &mu;s latency, 100% on-device zero telemetry).
+- **Interactive typing sandbox**: Try Lekhani Phonetic (LPS), classic Avro, and Probaho directly in the browser via the compiled Rust WASM engine.
+- **Direct downloads**:
+  - **Android**: Universal APK default, plus CPU-specific builds and SHA-256 checksums.
+  - **Linux**: One-line distro auto-installer (`get.sh`) plus manual `.deb`, `.rpm`, `.pkg.tar.zst`, and `.tar.gz` links.
+  - **Windows**: Standard installer (`.exe`) and portable `.zip`.
+- **Searchable typing rules**: Quick reference for vowels, consonants, kars, and conjuncts.
+- **Performance & privacy overview**: Clear breakdown of on-device execution and zero tracking.
 
----
-
-## 🚀 Running Locally
-
-To preview the website locally:
+## Local development
 
 ```bash
-# Using npm
-npm start
-
-# Or using Python's built-in HTTP server
+# Serve locally
+npm run serve
+# or
 python3 -m http.server 3000
+
+# Rebuild Tailwind CSS after editing src/input.css
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000).
 
----
+## Related repos
 
-## 📄 License
+- Desktop (Linux & Windows): [sintaulsiam/lekhani](https://github.com/sintaulsiam/lekhani)
+- Android app: [sintaulsiam/lekhani-android](https://github.com/sintaulsiam/lekhani-android)
+- Shared Rust engine: [sintaulsiam/lekhani-engine](https://github.com/sintaulsiam/lekhani-engine)
 
-Licensed under the [GNU General Public License v3.0](LICENSE).
+## License
+
+GPL-3.0-or-later. © 2026 Syntenium / Sintaul Mahdi Siam ([@sintaulsiam](https://github.com/sintaulsiam)).
