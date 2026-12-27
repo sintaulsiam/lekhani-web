@@ -1,0 +1,55 @@
+name: Web Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Check JS syntax
+        run: node --check app.js && node --check sw.js
+
+      - name: Install dependencies and build CSS
+        run: npm ci && npm run build
+
+      - name: Verify local asset references in index.html
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const html = fs.readFileSync("index.html", "utf8").replace(/<!--[\s\S]*?-->/g, "");
+            const attrRe = /\b(?:src|href)\s*=\s*["'\'']([^"'\'']+)["'\'']/gi;
+            const checked = new Set();
+            const missing = [];
+            let m;
+            while ((m = attrRe.exec(html)) !== null) {
+              const raw = m[1].trim();
+              if (!raw || /^(?:https?:|\/\/|data:|mailto:|tel:|javascript:|#)/i.test(raw)) continue;
+              const clean = raw.split(/[?#]/)[0];
+              if (!clean) continue;
+              const rel = clean.startsWith("/") ? clean.slice(1) : clean;
+              if (checked.has(rel)) continue;
+              checked.add(rel);
+              if (!fs.existsSync(path.resolve(process.cwd(), rel))) {
+                missing.push(raw);
+              }
+            }
+            if (missing.length > 0) {
+              console.error("Missing local assets referenced in index.html:\n" + missing.map((p) => "  - " + p).join("\n"));
+              process.exit(1);
+            }
+            console.log(`Verified ${checked.size} unique local asset references in index.html.`);
+          '
