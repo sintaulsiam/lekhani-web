@@ -2082,7 +2082,7 @@
     const isMobile = /android|iphone|ipad|ipod|mobile/.test(userAgent);
 
     if (isMobile || userAgent.includes('android')) {
-      heroDownloadBtn.href = 'https://github.com/sintaulsiam/lekhani-android/releases/download/v0.3.6/lekhani-v0.3.6-universal.apk';
+      heroDownloadBtn.href = 'https://github.com/sintaulsiam/lekhani-android/releases/download/v0.3.7/lekhani-v0.3.7-universal.apk';
       if (label) label.textContent = 'Download for Android';
       if (meta) meta.textContent = '35 MB';
     } else if (userAgent.includes('linux')) {
