@@ -2090,7 +2090,7 @@
       if (label) label.textContent = 'Install for Linux';
       if (meta) meta.textContent = 'Auto';
     } else if (userAgent.includes('windows')) {
-      heroDownloadBtn.href = 'https://github.com/sintaulsiam/lekhani/releases/download/v1.2.1/Lekhani-v1.2.1-Setup.exe';
+      heroDownloadBtn.href = 'https://github.com/sintaulsiam/lekhani/releases/download/v1.2.2/Lekhani-v1.2.2-Setup.exe';
       if (label) label.textContent = 'Download for Windows';
       if (meta) meta.textContent = '16 MB';
     }
